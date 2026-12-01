@@ -1,6 +1,12 @@
 class Solution {
     public int setBits(int n) {
-        return Integer.bitCount(n);
+        int count = 0;
+        while(n != 0){
+            //AND operation between n and n - 1 effectively removes that rightmost 1
+            n &= n-1;
+            count++;
+        }
+        return count;
     }
 }
 
